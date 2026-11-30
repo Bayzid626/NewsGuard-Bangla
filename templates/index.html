@@ -1,0 +1,539 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#080d1b">
+    <title>NewsGuard | Bangla News Credibility Analysis</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Hind+Siliguri:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+
+<body>
+
+<div class="app-shell">
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar">
+        <a href="/" class="brand" aria-label="NewsGuard home">
+            <img
+                src="{{ url_for('static', filename='images/newsguard-logo.png') }}"
+                alt="NewsGuard muscular guardian logo"
+                class="brand-logo"
+            >
+            <div class="brand-name">NewsGuard</div>
+        </a>
+
+        <div class="sidebar-label">WORKSPACE</div>
+
+        <a href="#dashboard" class="nav-item active">
+            <span class="nav-icon">◫</span>
+            <span>Dashboard</span>
+        </a>
+
+        <a href="#analyzer" class="nav-item">
+            <span class="nav-icon">⌕</span>
+            <span>News Analysis</span>
+        </a>
+
+        <a href="#framework" class="nav-item">
+            <span class="nav-icon">◇</span>
+            <span>Framework</span>
+        </a>
+
+        <div class="sidebar-bottom">
+            <div class="sidebar-status">
+                <span class="status-dot"></span>
+                <span>AI Engine Interface</span>
+            </div>
+            <div class="sidebar-version">THESIS RESEARCH PROJECT</div>
+            <div class="sidebar-version">Version 1.0.0</div>
+        </div>
+    </aside>
+
+
+    <!-- MAIN CONTENT -->
+    <main class="main-content" id="dashboard">
+
+        <header class="topbar">
+            <div>
+                <div class="breadcrumb">WORKSPACE <span>/</span> OVERVIEW</div>
+                <h1>News Intelligence Dashboard</h1>
+                <p class="topbar-subtitle">
+                    Explainable semantic credibility assessment for Bangla news
+                </p>
+            </div>
+
+            <div class="topbar-right">
+                <div class="engine-status">
+                    <span class="status-dot"></span>
+                    SYSTEM READY
+                </div>
+                <div class="profile-icon">AI</div>
+            </div>
+        </header>
+
+
+        <!-- INTRO BANNER -->
+        <section class="hero-banner">
+            <div class="hero-content">
+                <div class="eyebrow">
+                    <span class="eyebrow-line"></span>
+                    RESEARCH-DRIVEN NEWS ANALYSIS
+                </div>
+
+                <h2>Understand the story.<br>
+                    <span>Evaluate its credibility.</span>
+                </h2>
+
+                <p>
+                    Analyze Bangla news using contextual language understanding,
+                    cross-portal semantic retrieval and explainable AI.
+                </p>
+
+                <a href="#analyzer" class="hero-button">
+                    Start analyzing <span>↗</span>
+                </a>
+            </div>
+
+            <div class="hero-visual">
+                <div class="orbit orbit-one"></div>
+                <div class="orbit orbit-two"></div>
+                <div class="orbit orbit-three"></div>
+                <div class="core-glow">
+                    <div class="core-symbol">✓</div>
+                </div>
+                <div class="floating-chip chip-one">BanglaBERT</div>
+                <div class="floating-chip chip-two">E5 Semantic</div>
+                <div class="floating-chip chip-three">Explainable AI</div>
+            </div>
+        </section>
+
+
+        <!-- ANALYSIS FORM -->
+        <section class="section-block" id="analyzer">
+
+            <div class="section-heading">
+                <div>
+                    <div class="section-kicker">ANALYSIS WORKSPACE</div>
+                    <h2>Analyze a news article</h2>
+                    <p>Provide a headline or article text to begin the assessment.</p>
+                </div>
+                <div class="step-indicator">
+                    <span class="step-number">01</span>
+                    INPUT
+                </div>
+            </div>
+
+            {% if error %}
+            <div class="error-alert">
+                <span>!</span> {{ error }}
+            </div>
+            {% endif %}
+
+            <form method="POST" action="/" class="analysis-form" id="analysisForm">
+
+                <div class="form-label-row">
+                    <label for="news_text">NEWS HEADLINE / ARTICLE TEXT</label>
+                    <span class="optional-label">REQUIRED</span>
+                </div>
+
+                <textarea
+                    name="news_text"
+                    id="news_text"
+                    placeholder="এখানে বাংলা সংবাদ শিরোনাম অথবা সম্পূর্ণ সংবাদ লিখুন..."
+                    required
+                >{{ news_text }}</textarea>
+
+                <div class="input-footer">
+                    <span>Supports Bangla headlines and article text</span>
+                    <span id="charCount">0 characters</span>
+                </div>
+
+                <div class="form-label-row url-label">
+                    <label for="source_url">ARTICLE SOURCE URL</label>
+                    <span class="optional-label">OPTIONAL</span>
+                </div>
+
+                <div class="url-input-wrap">
+                    <span class="url-icon">↗</span>
+                    <input
+                        type="url"
+                        name="source_url"
+                        id="source_url"
+                        placeholder="https://example.com/news/article"
+                        value="{{ source_url }}"
+                    >
+                </div>
+
+                <div class="form-actions">
+                    <div class="privacy-note">
+                        <span>◇</span>
+                        Publisher domain is checked from the URL. Article text must be provided separately.
+                    </div>
+
+                    <button type="submit" class="analyze-button" id="analyzeButton">
+                        <span class="button-text">Analyze News</span>
+                        <span class="button-arrow">→</span>
+                    </button>
+                </div>
+            </form>
+        </section>
+
+
+        {% if result %}
+
+        <!-- RESULT HEADER -->
+        <section class="results-section" id="results">
+
+            <div class="results-heading">
+                <div>
+                    <div class="section-kicker">ANALYSIS COMPLETE</div>
+                    <h2>Credibility assessment</h2>
+                    <p>Model outputs and supporting evidence for the submitted news.</p>
+                </div>
+                <div class="result-tag">
+                    <span class="status-dot"></span> RESULT GENERATED
+                </div>
+            </div>
+
+            <!-- FINAL DECISION -->
+
+            <!-- AI OVERVIEW -->
+            {% if result.ai_overview %}
+            <div class="ai-overview-card">
+
+                <div class="ai-overview-header">
+                    <div class="ai-overview-title">
+                        <span class="ai-overview-icon">✦</span>
+                        <div>
+                            <h3>AI Overview</h3>
+                            <p>WEB SEARCH · EXTERNAL CONTEXT</p>
+                        </div>
+                    </div>
+
+                    <span class="ai-overview-badge">AI GENERATED</span>
+                </div>
+
+                <div class="ai-overview-summary">
+                    {{ result.ai_overview.summary }}
+                </div>
+
+                {% if result.ai_overview.sources %}
+                <div class="ai-overview-source-area">
+                    <div class="ai-overview-source-heading">
+                        <span>Related sources</span>
+                        <span>{{ result.ai_overview.sources|length }} SOURCES</span>
+                    </div>
+
+                    <div class="ai-overview-source-list">
+                        {% for source in result.ai_overview.sources %}
+                        <a
+                            href="{{ source.url }}"
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            class="ai-overview-source-link"
+                        >
+                            {{ source.title }}
+                            <span>↗</span>
+                        </a>
+                        {% endfor %}
+                    </div>
+                </div>
+                {% endif %}
+
+                <div class="ai-overview-disclaimer">
+                    <span>ⓘ</span>
+                    This overview is generated from external web search results.
+                    It provides additional context, not a truth verification or final verdict.
+                </div>
+
+            </div>
+            {% endif %}
+
+            <div class="decision-card">
+                <div class="decision-main">
+                    <div class="decision-label">FINAL CREDIBILITY LEVEL</div>
+                    <h2>{{ result.decision.credibility_level }}</h2>
+                    <p>{{ result.decision.explanation }}</p>
+                </div>
+
+                <div class="decision-evidence">
+                    <div class="evidence-ring">
+                        <div class="ring-inner">
+                            <span class="ring-value">{{ result.decision.evidence_level }}</span>
+                            <span class="ring-caption">EVIDENCE</span>
+                        </div>
+                    </div>
+                    <div class="publisher-count">
+                        <strong>{{ result.decision.potential_matching_publishers }}</strong>
+                        <span>Potential matching publishers</span>
+                    </div>
+                </div>
+            </div>
+
+
+            <!-- MODEL METRICS -->
+            <div class="metric-grid">
+
+                <div class="metric-card">
+                    <div class="metric-top">
+                        <span class="metric-title">BANGLABERT PREDICTION</span>
+                        <span class="metric-icon purple">✳</span>
+                    </div>
+                    <div class="metric-value">
+                        {{ "True" if result.classification.prediction == "Authentic" else "False" }}
+                    </div>
+                    <div class="metric-description">True = Authentic · False = Negative</div>
+                    <div class="metric-divider"></div>
+                    <div class="mini-stat">
+                        <span>Authentic probability</span>
+                        <strong>{{ "%.2f"|format(result.classification.authentic_probability * 100) }}%</strong>
+                    </div>
+                    <div class="progress-track">
+                        <div class="progress-fill authentic-fill"
+                             style="width: {{ result.classification.authentic_probability * 100 }}%"></div>
+                    </div>
+                    <div class="mini-stat">
+                        <span>Negative probability</span>
+                        <strong>{{ "%.2f"|format(result.classification.negative_probability * 100) }}%</strong>
+                    </div>
+                    <div class="progress-track">
+                        <div class="progress-fill negative-fill"
+                             style="width: {{ result.classification.negative_probability * 100 }}%"></div>
+                    </div>
+                </div>
+
+
+                <div class="metric-card">
+                    <div class="metric-top">
+                        <span class="metric-title">SOURCE IDENTITY</span>
+                        <span class="metric-icon cyan">◎</span>
+                    </div>
+                    <div class="metric-value source-value">
+                        {{ result.source.portal or "Unknown source" }}
+                    </div>
+                    <div class="metric-description">
+                        {{ result.source.domain or "No domain provided" }}
+                    </div>
+                    <div class="metric-divider"></div>
+                    <div class="source-status">
+                        <span class="status-dot"></span>
+                        {{ result.source.identity_status }}
+                    </div>
+                    <div class="source-reliability">
+                        Reliability: {{ result.source.reliability_status }}
+                    </div>
+                    <div class="source-warning">
+                        {{ result.source.warning }}
+                    </div>
+                </div>
+
+
+                <div class="metric-card">
+                    <div class="metric-top">
+                        <span class="metric-title">SEMANTIC RETRIEVAL</span>
+                        <span class="metric-icon blue">⌘</span>
+                    </div>
+                    <div class="metric-value">{{ result.similar_news|length }} Articles</div>
+                    <div class="metric-description">Retrieved from the RSS headline index</div>
+                    <div class="metric-divider"></div>
+                    <div class="retrieval-highlight">
+                        <strong>E5</strong>
+                        <span>Multilingual semantic embeddings</span>
+                    </div>
+                    <div class="retrieval-note">
+                        Similarity indicates semantic closeness, not factual accuracy.
+                    </div>
+                </div>
+
+            </div>
+
+
+            <!-- SIMILAR NEWS -->
+            <div class="content-panel">
+                <div class="panel-heading">
+                    <div>
+                        <div class="section-kicker">CROSS-PORTAL RETRIEVAL</div>
+                        <h3>Similar news articles</h3>
+                    </div>
+                    <span class="panel-count">{{ result.similar_news|length }} RESULTS</span>
+                </div>
+
+                <div class="news-list">
+                    {% for item in result.similar_news %}
+                    <article class="news-item">
+                        <div class="news-rank">{{ "%02d"|format(loop.index) }}</div>
+
+                        <div class="news-details">
+                            <div class="news-meta">
+                                <span class="portal-name">{{ item.portal }}</span>
+                                <span class="news-date">{{ item.published }}</span>
+                            </div>
+                            <h4>{{ item.title }}</h4>
+                            <a href="{{ item.link }}" target="_blank" rel="noopener noreferrer"
+                               class="source-link">View original source ↗</a>
+                        </div>
+
+                        <div class="similarity-box">
+                            <strong>{{ "%.1f"|format(item.similarity * 100) }}%</strong>
+                            <span>SIMILARITY</span>
+                            <div class="similarity-track">
+                                <div style="width: {{ item.similarity * 100 }}%"></div>
+                            </div>
+                            <small>{{ item.candidate }}</small>
+                        </div>
+                    </article>
+                    {% endfor %}
+                </div>
+            </div>
+
+
+            <!-- SHAP -->
+            <div class="content-panel">
+                <div class="panel-heading">
+                    <div>
+                        <div class="section-kicker">EXPLAINABLE AI</div>
+                        <h3>SHAP word contributions</h3>
+                        <p>Words influencing the model's Negative-class output.</p>
+                    </div>
+                    <span class="panel-count">TOP TOKENS</span>
+                </div>
+
+                {% if result.shap_tokens %}
+                <div class="shap-list">
+                    {% for item in result.shap_tokens %}
+                    <div class="shap-row">
+                        <div class="shap-word">{{ item.token }}</div>
+                        <div class="shap-direction {{ 'negative-direction' if item.direction == 'Negative' else 'authentic-direction' }}">
+                            {{ item.direction }}
+                        </div>
+                        <div class="shap-score">{{ "%+.5f"|format(item.contribution) }}</div>
+                    </div>
+                    {% endfor %}
+                </div>
+                {% elif result.shap_error %}
+                <div class="empty-state">
+                    SHAP explanation could not be generated for this input.
+                </div>
+                {% else %}
+                <div class="empty-state">No SHAP tokens available.</div>
+                {% endif %}
+
+                <div class="shap-disclaimer">
+                    SHAP explains model behavior. It does not establish whether a news article is true or false.
+                </div>
+            </div>
+
+
+            <!-- LIMITATIONS -->
+            <div class="limitations-panel">
+                <div class="limitations-icon">i</div>
+                <div>
+                    <h3>Evidence limitations</h3>
+                    <ul>
+                        {% for limitation in result.decision.limitations %}
+                        <li>{{ limitation }}</li>
+                        {% endfor %}
+                    </ul>
+                </div>
+            </div>
+
+        </section>
+        {% endif %}
+
+
+        <!-- FRAMEWORK -->
+        <section class="framework-section" id="framework">
+            <div class="section-kicker">UNDER THE HOOD</div>
+            <h2>Our analytical framework</h2>
+            <p class="framework-intro">
+                Multiple components work together to provide an explainable,
+                evidence-aware credibility assessment.
+            </p>
+
+            <div class="framework-grid">
+                <div class="framework-card">
+                    <span class="framework-number">01</span>
+                    <div class="framework-symbol purple">✳</div>
+                    <h3>BanglaBERT</h3>
+                    <p>Contextual binary classification of Bangla news text.</p>
+                </div>
+
+                <div class="framework-card">
+                    <span class="framework-number">02</span>
+                    <div class="framework-symbol cyan">⌘</div>
+                    <h3>E5 Retrieval</h3>
+                    <p>Semantic search across available news headlines.</p>
+                </div>
+
+                <div class="framework-card">
+                    <span class="framework-number">03</span>
+                    <div class="framework-symbol blue">◎</div>
+                    <h3>Source Identity</h3>
+                    <p>Checks whether a submitted domain matches a registered publisher.</p>
+                </div>
+
+                <div class="framework-card">
+                    <span class="framework-number">04</span>
+                    <div class="framework-symbol pink">◇</div>
+                    <h3>SHAP Explainability</h3>
+                    <p>Highlights text features influencing the classifier.</p>
+                </div>
+            </div>
+        </section>
+
+
+        <footer class="footer">
+            <div class="footer-brand">NewsGuard <span>·</span> Explainable News Credibility Assessment</div>
+            <div>Academic thesis prototype · Not a substitute for independent fact-checking</div>
+        </footer>
+
+    </main>
+</div>
+
+
+<script>
+    const textarea = document.getElementById("news_text");
+    const charCount = document.getElementById("charCount");
+    const form = document.getElementById("analysisForm");
+    const button = document.getElementById("analyzeButton");
+
+    function updateCount() {
+        if (textarea && charCount) {
+            charCount.textContent = textarea.value.length + " characters";
+        }
+    }
+
+    if (textarea) {
+        textarea.addEventListener("input", updateCount);
+        updateCount();
+    }
+
+    if (form) {
+        form.addEventListener("submit", function () {
+            if (button) {
+                button.disabled = true;
+                button.querySelector(".button-text").textContent = "Analyzing...";
+                button.querySelector(".button-arrow").textContent = "◌";
+            }
+        });
+    }
+
+    {% if result %}
+    window.addEventListener("load", function () {
+        document.getElementById("results").scrollIntoView({
+            behavior: "smooth",
+            block: "start"
+        });
+    });
+    {% endif %}
+</script>
+
+</body>
+</html>

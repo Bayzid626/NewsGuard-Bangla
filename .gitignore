@@ -1,0 +1,49 @@
+
+# Environment variables and secrets
+.env
+.env.*
+!.env.example
+
+# Python virtual environments
+venv/
+.venv/
+env/
+
+# Python cache files
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Testing and temporary files
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.ipynb_checkpoints/
+*.log
+*.tmp
+
+# Operating system files
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# IDE settings
+.vscode/
+.idea/
+
+# Local model and dataset caches
+.cache/
+# Original and prepared datasets - excluded pending redistribution permission
+dataset/
+
+# Exclude raw news text and detailed analysis
+reports.zip
+reports/error_analysis.csv
+reports/negative_error_details.csv
+reports/e5_pair_candidates.csv
+reports/e5_pair_evaluation.csv
+reports/e5_pair_predictions_088.csv
+reports/e5_unlabeled_pairs.csv
+reports/live_news_feeds.csv
+reports/shap_first_explanation.html
+reports/unmatched_negative_errors.csv
